@@ -8,9 +8,9 @@ const {
 // Simple ZIP/XPI creator using Node.js
 // We'll use the zlib + crc32 to create a valid ZIP file
 
-const buildDir = "D:\\library\\code\\Zsearch\\.scaffold\\build\\addon";
+const buildDir = path.join(__dirname, ".scaffold", "build", "addon");
 // Output to project root so user can install it manually from Zotero
-const xpiPath = "D:\\library\\code\\Zsearch\\build\\zsearch.xpi";
+const xpiPath = path.join(__dirname, "build", "zsearch.xpi");
 
 // Ensure output directory exists
 const outputDir = require("path").dirname(xpiPath);

@@ -1,7 +1,15 @@
+# --- 路径自动解析：不硬编码用户名 / Zotero profile / 项目绝对路径 ---
+$RepoRoot = $PSScriptRoot
+$ZoteroProfilesRoot = Join-Path $env:APPDATA 'Zotero\Zotero\Profiles'
+$ZoteroProfile = Get-ChildItem $ZoteroProfilesRoot -Directory -Filter '*.default' -ErrorAction SilentlyContinue |
+                 Sort-Object LastWriteTime -Descending | Select-Object -First 1
+if (-not $ZoteroProfile) { Write-Error "未找到 Zotero profile：$ZoteroProfilesRoot"; exit 1 }
+$ProfileDir = $ZoteroProfile.FullName
+
 # Setup proxy plugin loading (like zotero-plugin-scaffold's asProxy mode)
-$profile = "C:\Users\26655\AppData\Roaming\Zotero\Zotero\Profiles\yg6b7bq9.default"
+$profile = "$ProfileDir"
 $addonID = "zsearch@zotero-plugin.dev"
-$sourceDir = "D:\library\code\Zsearch\.scaffold\build\addon"
+$sourceDir = "$RepoRoot\.scaffold\build\addon"
 
 # 1. Remove XPI file
 $xpiPath = Join-Path $profile "extensions\$addonID.xpi"

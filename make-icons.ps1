@@ -1,3 +1,11 @@
+# --- 路径自动解析：不硬编码用户名 / Zotero profile / 项目绝对路径 ---
+$RepoRoot = $PSScriptRoot
+$ZoteroProfilesRoot = Join-Path $env:APPDATA 'Zotero\Zotero\Profiles'
+$ZoteroProfile = Get-ChildItem $ZoteroProfilesRoot -Directory -Filter '*.default' -ErrorAction SilentlyContinue |
+                 Sort-Object LastWriteTime -Descending | Select-Object -First 1
+if (-not $ZoteroProfile) { Write-Error "未找到 Zotero profile：$ZoteroProfilesRoot"; exit 1 }
+$ProfileDir = $ZoteroProfile.FullName
+
 Add-Type -AssemblyName System.Drawing
 function New-ZsearchIcon($path, $size) {
   $bmp = New-Object System.Drawing.Bitmap($size, $size)
@@ -17,7 +25,7 @@ function New-ZsearchIcon($path, $size) {
   $bmp.Save($path, [System.Drawing.Imaging.ImageFormat]::Png)
   $g.Dispose(); $bmp.Dispose()
 }
-$dir = "d:\library\code\Zsearch\addon\content\icons"
+$dir = "$RepoRoot\addon\content\icons"
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
 New-ZsearchIcon "$dir\favicon.png" 96
 New-ZsearchIcon "$dir\favicon@0.5x.png" 48
